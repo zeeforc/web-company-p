@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pengadilan Negeri Kraksaan – Kelas IB</title>
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    :root {
+      --blue:    #1E4FD8;
+      --blue-dk: #0F2E8A;
+      --blue-lt: #4A7BFF;
+      --accent:  #F5A623;
+      --white:   #FFFFFF;
+      --offwhite:#F4F6FB;
+      --gray:    #6B7280;
+      --dark:    #0B1120;
+      --card-bg: #FFFFFF;
+      --nav-h:   72px;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family:'DM Sans',sans-serif; background:var(--white); color:var(--dark); overflow-x:hidden; }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width:6px; }
+    ::-webkit-scrollbar-track { background:var(--offwhite); }
+    ::-webkit-scrollbar-thumb { background:var(--blue); border-radius:3px; }
+
+    /* ─── UTILITY ─── */
+    .container { max-width:1200px; margin:0 auto; padding:0 24px; }
+    .section-title {
+      font-family:'Playfair Display',serif;
+      font-size:clamp(28px,4vw,44px);
+      font-weight:700;
+      color:var(--dark);
+      line-height:1.15;
+    }
+    .section-subtitle { color:var(--gray); font-size:16px; margin-top:10px; max-width:560px; line-height:1.7; }
+    .btn {
+      display:inline-flex; align-items:center; gap:8px;
+      padding:12px 28px; border-radius:50px; font-size:14px; font-weight:600;
+      cursor:pointer; border:none; transition:all .3s;
+      text-decoration:none;
+    }
+    .btn-primary { background:var(--blue); color:#fff; }
+    .btn-primary:hover { background:var(--blue-dk); transform:translateY(-2px); box-shadow:0 8px 24px rgba(30,79,216,.35); }
+    .btn-outline { background:transparent; color:var(--blue); border:2px solid var(--blue); }
+    .btn-outline:hover { background:var(--blue); color:#fff; }
+    .tag { display:inline-block; background:rgba(30,79,216,.1); color:var(--blue); font-size:12px; font-weight:600; padding:4px 12px; border-radius:50px; letter-spacing:.5px; text-transform:uppercase; }
+
+    /* ─── NAVBAR ─── */
+    #navbar {
+      position:fixed; top:0; left:0; right:0; z-index:1000;
+      height:var(--nav-h);
+      background:rgba(255,255,255,.92);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(30,79,216,.08);
+      transition:box-shadow .3s;
+    }
+    #navbar.scrolled { box-shadow:0 4px 24px rgba(0,0,0,.08); }
+    .nav-inner { height:100%; display:flex; align-items:center; justify-content:space-between; }
+    .nav-logo { display:flex; align-items:center; gap:12px; text-decoration:none; }
+    .nav-logo-icon {
+      width:44px; height:44px; border-radius:10px;
+      background:var(--blue); display:grid; place-items:center; flex-shrink:0;
+    }
+    .nav-logo-icon i { color:#fff; font-size:20px; }
+    .nav-logo-text { line-height:1.2; }
+    .nav-logo-text strong { display:block; font-family:'Playfair Display',serif; font-size:14px; color:var(--dark); }
+    .nav-logo-text span { font-size:11px; color:var(--gray); }
+    .nav-links { display:flex; gap:6px; }
+    .nav-links a {
+      padding:8px 14px; border-radius:8px;
+      font-size:13px; font-weight:500; color:var(--dark);
+      text-decoration:none; transition:all .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { background:var(--blue); color:#fff; }
+    .nav-cta { display:flex; gap:10px; align-items:center; }
+    .hamburger { display:none; cursor:pointer; background:none; border:none; font-size:22px; color:var(--dark); }
+    .mobile-menu {
+      display:none; position:fixed; top:var(--nav-h); left:0; right:0;
+      background:#fff; z-index:999; padding:16px 24px 24px;
+      box-shadow:0 12px 32px rgba(0,0,0,.1);
+      flex-direction:column; gap:4px;
+    }
+    .mobile-menu.open { display:flex; }
+    .mobile-menu a { padding:12px 16px; border-radius:8px; font-weight:500; color:var(--dark); text-decoration:none; }
+    .mobile-menu a:hover { background:var(--offwhite); }
+
+    /* ─── HERO ─── */
+    #home {
+      min-height:100vh; padding-top:var(--nav-h);
+      background: linear-gradient(135deg,#EAF0FF 0%,#F4F6FB 60%,#DDEEFF 100%);
+      display:flex; align-items:center; overflow:hidden; position:relative;
+    }
+    .hero-bg-shape {
+      position:absolute; top:-80px; right:-80px;
+      width:700px; height:700px; border-radius:50%;
+      background:radial-gradient(circle,rgba(30,79,216,.12) 0%,transparent 70%);
+      pointer-events:none;
+    }
+    .hero-bg-shape2 {
+      position:absolute; bottom:-120px; left:-120px;
+      width:500px; height:500px; border-radius:50%;
+      background:radial-gradient(circle,rgba(245,166,35,.1) 0%,transparent 70%);
+      pointer-events:none;
+    }
+    .hero-inner { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; padding:80px 0; }
+    .hero-badge { display:inline-flex; align-items:center; gap:8px; background:#fff; border:1px solid rgba(30,79,216,.2); border-radius:50px; padding:6px 16px 6px 8px; margin-bottom:20px; }
+    .hero-badge-dot { width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.2); }
+    .hero-badge span { font-size:12px; font-weight:600; color:var(--blue); }
+    .hero-title { font-family:'Playfair Display',serif; font-size:clamp(36px,5vw,64px); font-weight:900; line-height:1.05; margin-bottom:20px; }
+    .hero-title em { font-style:normal; color:var(--blue); }
+    .hero-desc { font-size:16px; color:var(--gray); line-height:1.8; margin-bottom:36px; max-width:460px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:14px; margin-bottom:48px; }
+    .hero-stats { display:flex; gap:32px; }
+    .stat-item strong { display:block; font-size:28px; font-weight:700; color:var(--blue); }
+    .stat-item span { font-size:12px; color:var(--gray); }
+    .hero-img-wrap { position:relative; }
+    .hero-img-card {
+      background:#fff; border-radius:24px;
+      overflow:hidden; box-shadow:0 24px 64px rgba(30,79,216,.18);
+      aspect-ratio:4/3; position:relative;
+    }
+    .hero-img-card img { width:100%; height:100%; object-fit:cover; }
+    .hero-img-placeholder {
+      width:100%; height:100%;
+      background:linear-gradient(135deg,var(--blue-dk),var(--blue-lt));
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px;
+    }
+    .hero-img-placeholder i { font-size:64px; color:rgba(255,255,255,.6); }
+    .hero-img-placeholder span { color:rgba(255,255,255,.8); font-size:14px; font-weight:500; }
+    .hero-float-card {
+      position:absolute; bottom:-24px; left:-24px;
+      background:#fff; border-radius:16px; padding:16px 20px;
+      box-shadow:0 12px 32px rgba(0,0,0,.12);
+      display:flex; align-items:center; gap:12px;
+    }
+    .hero-float-icon { width:40px;height:40px;border-radius:10px;background:rgba(30,79,216,.1);display:grid;place-items:center; }
+    .hero-float-icon i { color:var(--blue); }
+    .hero-float-text strong { display:block; font-size:13px; font-weight:600; }
+    .hero-float-text span { font-size:11px; color:var(--gray); }
+    .hero-float-card2 {
+      position:absolute; top:-20px; right:-20px;
+      background:var(--blue); border-radius:16px; padding:14px 18px;
+      box-shadow:0 12px 32px rgba(30,79,216,.4);
+      display:flex; align-items:center; gap:10px;
+    }
+    .hero-float-card2 i { color:#fff; font-size:20px; }
+    .hero-float-card2 span { color:#fff; font-size:12px; font-weight:600; white-space:nowrap; }
+
+    /* ─── SECTION WRAPPER ─── */
+    .section { padding:100px 0; }
+    .section-alt { background:var(--offwhite); }
+    .section-header { margin-bottom:56px; }
+    .section-header.center { text-align:center; }
+    .section-header.center .section-subtitle { margin:10px auto 0; }
+
+    /* ─── PROFILE ─── */
+    #profile .profile-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+    .profile-img-wrap { position:relative; }
+    .profile-img-frame { border-radius:20px; overflow:hidden; box-shadow:0 16px 48px rgba(30,79,216,.15); aspect-ratio:3/4; }
+    .profile-img-placeholder { width:100%;height:100%;background:linear-gradient(160deg,var(--blue),var(--blue-lt));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px; }
+    .profile-img-placeholder i { font-size:72px; color:rgba(255,255,255,.5); }
+    .profile-img-placeholder span { color:rgba(255,255,255,.7); font-size:14px; }
+    .profile-accent-box {
+      position:absolute; bottom:-28px; right:-28px;
+      background:var(--accent); color:#fff; border-radius:16px; padding:20px 24px;
+      box-shadow:0 12px 32px rgba(245,166,35,.4);
+    }
+    .profile-accent-box strong { display:block; font-size:32px; font-weight:700; }
+    .profile-accent-box span { font-size:13px; }
+    .timeline { margin-top:32px; display:flex; flex-direction:column; gap:20px; }
+    .timeline-item { display:flex; gap:16px; }
+    .tl-dot-wrap { display:flex; flex-direction:column; align-items:center; gap:0; }
+    .tl-dot { width:14px;height:14px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:4px; }
+    .tl-line { flex:1;width:2px;background:rgba(30,79,216,.15); }
+    .tl-content h4 { font-size:15px; font-weight:600; margin-bottom:4px; }
+    .tl-content p { font-size:13px; color:var(--gray); line-height:1.6; }
+    .tl-content .tl-year { font-size:11px; color:var(--blue); font-weight:600; background:rgba(30,79,216,.08); padding:2px 10px; border-radius:50px; display:inline-block; margin-bottom:6px; }
+
+    .visi-misi-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:40px; }
+    .vm-card { background:#fff; border-radius:16px; padding:28px; box-shadow:0 4px 20px rgba(0,0,0,.06); border-top:4px solid var(--blue); }
+    .vm-card.misi { border-top-color:var(--accent); }
+    .vm-card h4 { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+    .vm-card p, .vm-card li { font-size:14px; color:var(--gray); line-height:1.7; }
+    .vm-card ul { padding-left:16px; }
+    .vm-card ul li { margin-bottom:6px; }
+
+    /* ORG CHART */
+    .org-chart { margin-top:48px; }
+    .org-row { display:flex; justify-content:center; gap:16px; margin-bottom:0; }
+    .org-node {
+      background:#fff; border:2px solid rgba(30,79,216,.15); border-radius:14px; padding:16px 20px;
+      text-align:center; box-shadow:0 4px 16px rgba(0,0,0,.06); min-width:140px; position:relative;
+      transition:all .3s;
+    }
+    .org-node:hover { border-color:var(--blue); transform:translateY(-3px); box-shadow:0 8px 24px rgba(30,79,216,.15); }
+    .org-node.ketua { background:var(--blue); color:#fff; border-color:var(--blue); }
+    .org-node.ketua .org-title { color:rgba(255,255,255,.75); }
+    .org-node.wakil { background:var(--blue-lt); color:#fff; border-color:var(--blue-lt); }
+    .org-node.wakil .org-title { color:rgba(255,255,255,.8); }
+    .org-avatar { width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 10px; }
+    .org-avatar i { font-size:22px; }
+    .org-node:not(.ketua):not(.wakil) .org-avatar { background:rgba(30,79,216,.08); }
+    .org-node:not(.ketua):not(.wakil) .org-avatar i { color:var(--blue); }
+    .org-name { font-size:13px; font-weight:600; }
+    .org-title { font-size:11px; color:var(--gray); margin-top:3px; }
+    .org-connector { width:2px; height:28px; background:rgba(30,79,216,.2); margin:0 auto; }
+    .org-connector-h { display:flex; justify-content:center; align-items:center; gap:0; margin-bottom:0; }
+
+    /* ─── SERVICES ─── */
+    .services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+    .service-card {
+      background:#fff; border-radius:20px; padding:32px 28px;
+      box-shadow:0 4px 24px rgba(0,0,0,.06); border:1px solid rgba(30,79,216,.06);
+      transition:all .35s; position:relative; overflow:hidden;
+    }
+    .service-card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:4px;
+      background:var(--blue); transform:scaleX(0); transform-origin:left; transition:.35s;
+    }
+    .service-card:hover::before { transform:scaleX(1); }
+    .service-card:hover { transform:translateY(-6px); box-shadow:0 16px 48px rgba(30,79,216,.14); }
+    .service-icon { width:56px;height:56px;border-radius:14px;background:rgba(30,79,216,.08);display:grid;place-items:center;margin-bottom:20px; }
+    .service-icon i { font-size:24px; color:var(--blue); }
+    .service-card h3 { font-size:17px; font-weight:600; margin-bottom:10px; }
+    .service-card p { font-size:14px; color:var(--gray); line-height:1.7; }
+    .service-card .service-link { display:inline-flex; align-items:center; gap:6px; color:var(--blue); font-size:13px; font-weight:600; margin-top:16px; text-decoration:none; }
+    .service-card .service-link i { transition:.2s; }
+    .service-card:hover .service-link i { transform:translateX(4px); }
+
+    /* ─── GALLERY ─── */
+    .gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .gallery-item { border-radius:16px; overflow:hidden; aspect-ratio:4/3; cursor:pointer; position:relative; }
+    .gallery-item:first-child { grid-column:span 2; aspect-ratio:16/9; }
+    .gallery-item .gallery-img-ph {
+      width:100%;height:100%;
+      background:linear-gradient(135deg,var(--blue-dk),var(--blue-lt));
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+      transition:.35s;
+    }
+    .gallery-item:nth-child(2n) .gallery-img-ph { background:linear-gradient(135deg,#1A3A7C,#3A6BD4); }
+    .gallery-item:nth-child(3n) .gallery-img-ph { background:linear-gradient(135deg,#2C5282,#63B3ED); }
+    .gallery-item .gallery-img-ph i { font-size:40px;color:rgba(255,255,255,.5); }
+    .gallery-item .gallery-img-ph span { color:rgba(255,255,255,.7);font-size:13px; }
+    .gallery-overlay {
+      position:absolute;inset:0;background:rgba(30,79,216,.8);
+      display:flex;align-items:center;justify-content:center;
+      opacity:0;transition:.3s;
+    }
+    .gallery-item:hover .gallery-overlay { opacity:1; }
+    .gallery-overlay i { color:#fff;font-size:32px; }
+
+    /* ─── ACTIVITIES ─── */
+    .activities-grid { display:grid; grid-template-columns:2fr 1fr; gap:48px; }
+    .activity-list { display:flex; flex-direction:column; gap:24px; }
+    .activity-card {
+      display:flex; gap:20px; background:#fff; border-radius:16px; padding:24px;
+      box-shadow:0 4px 20px rgba(0,0,0,.06); transition:.3s;
+    }
+    .activity-card:hover { transform:translateX(6px); box-shadow:0 8px 32px rgba(30,79,216,.12); }
+    .activity-date { flex-shrink:0; width:52px; text-align:center; }
+    .activity-date .day { font-size:28px;font-weight:700;color:var(--blue);line-height:1; }
+    .activity-date .month { font-size:11px;color:var(--gray);font-weight:600;text-transform:uppercase; }
+    .activity-content h4 { font-size:15px;font-weight:600;margin-bottom:6px; }
+    .activity-content p { font-size:13px;color:var(--gray);line-height:1.6; }
+    .activity-content .act-tag { margin-top:8px; }
+    .pkl-section { background:var(--blue); border-radius:20px; padding:32px; color:#fff; }
+    .pkl-section h3 { font-family:'Playfair Display',serif; font-size:22px; margin-bottom:20px; }
+    .pkl-photos { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .pkl-photo { border-radius:12px; overflow:hidden; aspect-ratio:4/3; }
+    .pkl-photo-ph { width:100%;height:100%;background:rgba(255,255,255,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px; }
+    .pkl-photo-ph i { font-size:28px;color:rgba(255,255,255,.5); }
+    .pkl-photo-ph span { font-size:11px;color:rgba(255,255,255,.6); }
+
+    /* ─── BLOG ─── */
+    .blog-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+    .blog-card {
+      background:#fff; border-radius:20px; overflow:hidden;
+      box-shadow:0 4px 20px rgba(0,0,0,.06); transition:.35s; cursor:pointer;
+    }
+    .blog-card:hover { transform:translateY(-6px); box-shadow:0 16px 48px rgba(30,79,216,.14); }
+    .blog-thumb { aspect-ratio:16/9; overflow:hidden; }
+    .blog-thumb-ph { width:100%;height:100%;background:linear-gradient(135deg,var(--blue),var(--blue-lt));display:flex;align-items:center;justify-content:center; }
+    .blog-thumb-ph i { font-size:40px;color:rgba(255,255,255,.4); }
+    .blog-card:nth-child(2) .blog-thumb-ph { background:linear-gradient(135deg,#1A3A7C,#63B3ED); }
+    .blog-card:nth-child(3) .blog-thumb-ph { background:linear-gradient(135deg,#0F2E8A,#4A7BFF); }
+    .blog-body { padding:24px; }
+    .blog-meta { display:flex;align-items:center;gap:12px;margin-bottom:12px; }
+    .blog-meta .date { font-size:12px;color:var(--gray); }
+    .blog-body h3 { font-size:16px;font-weight:600;line-height:1.4;margin-bottom:8px; }
+    .blog-body p { font-size:13px;color:var(--gray);line-height:1.6; }
+    .blog-body .read-more { display:inline-flex;align-items:center;gap:6px;color:var(--blue);font-size:13px;font-weight:600;margin-top:14px;text-decoration:none; }
+    .blog-body .read-more i { transition:.2s; }
+    .blog-card:hover .read-more i { transform:translateX(4px); }
+
+    /* BLOG MODAL */
+    .blog-modal {
+      display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.6);
+      backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:24px;
+    }
+    .blog-modal.open { display:flex; }
+    .modal-content {
+      background:#fff;border-radius:24px;max-width:720px;width:100%;
+      max-height:90vh;overflow-y:auto;padding:40px;position:relative;
+    }
+    .modal-close { position:absolute;top:20px;right:20px;background:var(--offwhite);border:none;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px;color:var(--gray); }
+    .modal-title { font-family:'Playfair Display',serif;font-size:26px;font-weight:700;margin-bottom:12px; }
+    .modal-meta { display:flex;gap:16px;margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid var(--offwhite); }
+    .modal-body p { font-size:15px;color:var(--gray);line-height:1.85;margin-bottom:16px; }
+
+    /* ─── CONTACT ─── */
+    #contact .contact-grid { display:grid;grid-template-columns:1fr 1.4fr;gap:60px;align-items:start; }
+    .contact-info { display:flex;flex-direction:column;gap:20px; }
+    .contact-info-item { display:flex;gap:16px;align-items:flex-start; }
+    .ci-icon { width:44px;height:44px;border-radius:12px;background:rgba(30,79,216,.08);display:grid;place-items:center;flex-shrink:0; }
+    .ci-icon i { color:var(--blue);font-size:18px; }
+    .ci-text strong { display:block;font-size:14px;font-weight:600;margin-bottom:3px; }
+    .ci-text span, .ci-text a { font-size:13px;color:var(--gray);text-decoration:none; }
+    .ci-text a:hover { color:var(--blue); }
+    .social-links { display:flex;gap:10px;margin-top:8px; }
+    .social-links a { width:36px;height:36px;border-radius:10px;background:rgba(30,79,216,.08);display:grid;place-items:center;text-decoration:none;transition:.2s; }
+    .social-links a:hover { background:var(--blue); }
+    .social-links a:hover i { color:#fff; }
+    .social-links a i { color:var(--blue);font-size:16px; }
+    .map-container { border-radius:16px;overflow:hidden;height:260px;box-shadow:0 8px 24px rgba(0,0,0,.08);margin-top:24px; }
+    .map-container iframe { width:100%;height:100%;border:none; }
+    .contact-form { background:#fff;border-radius:20px;padding:40px;box-shadow:0 8px 32px rgba(30,79,216,.08); }
+    .contact-form h3 { font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:24px; }
+    .form-grid { display:grid;grid-template-columns:1fr 1fr;gap:16px; }
+    .form-group { display:flex;flex-direction:column;gap:6px; margin-bottom:16px; }
+    .form-group label { font-size:13px;font-weight:600;color:var(--dark); }
+    .form-group input, .form-group select, .form-group textarea {
+      padding:12px 16px; border:1.5px solid #E2E8F0; border-radius:10px;
+      font-size:14px; font-family:'DM Sans',sans-serif; color:var(--dark);
+      transition:.2s; background:#fff;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline:none; border-color:var(--blue); box-shadow:0 0 0 4px rgba(30,79,216,.08);
+    }
+    .form-group textarea { resize:vertical;min-height:110px; }
+    .form-group.full { grid-column:span 2; }
+    .form-submit { width:100%;padding:14px;background:var(--blue);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;transition:.3s;font-family:'DM Sans',sans-serif; }
+    .form-submit:hover { background:var(--blue-dk);transform:translateY(-2px);box-shadow:0 8px 24px rgba(30,79,216,.35); }
+    .form-success { display:none;text-align:center;padding:40px 20px; }
+    .form-success i { font-size:48px;color:#22C55E;margin-bottom:16px; }
+    .form-success h4 { font-size:18px;font-weight:600;margin-bottom:8px; }
+    .form-success p { font-size:14px;color:var(--gray); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background:var(--dark); color:#fff; padding:64px 0 0;
+    }
+    .footer-grid { display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px; }
+    .footer-brand p { font-size:14px;color:rgba(255,255,255,.5);line-height:1.8;margin-top:16px;max-width:280px; }
+    .footer-col h4 { font-size:14px;font-weight:600;margin-bottom:16px;color:#fff; }
+    .footer-col ul { list-style:none; }
+    .footer-col ul li { margin-bottom:10px; }
+    .footer-col ul li a { font-size:13px;color:rgba(255,255,255,.5);text-decoration:none;transition:.2s; }
+    .footer-col ul li a:hover { color:#fff; }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,.08);padding:20px 0;display:flex;justify-content:space-between;align-items:center; }
+    .footer-bottom p { font-size:13px;color:rgba(255,255,255,.4); }
+
+    /* ─── SCROLL TOP ─── */
+    #scrollTop {
+      position:fixed;bottom:32px;right:32px;z-index:500;
+      width:44px;height:44px;border-radius:12px;background:var(--blue);
+      color:#fff;border:none;cursor:pointer;font-size:16px;
+      opacity:0;transform:translateY(16px);transition:.3s;
+      box-shadow:0 8px 24px rgba(30,79,216,.4);
+    }
+    #scrollTop.show { opacity:1;transform:translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media(max-width:1024px) {
+      .hero-inner { grid-template-columns:1fr; text-align:center; }
+      .hero-img-wrap { display:none; }
+      .hero-desc { margin:0 auto 36px; }
+      .hero-actions { justify-content:center; }
+      .hero-stats { justify-content:center; }
+      .services-grid, .blog-grid { grid-template-columns:1fr 1fr; }
+      .footer-grid { grid-template-columns:1fr 1fr; gap:32px; }
+    }
+    @media(max-width:768px) {
+      .nav-links, .nav-cta { display:none; }
+      .hamburger { display:block; }
+      .profile-grid, #contact .contact-grid, .activities-grid, .visi-misi-grid { grid-template-columns:1fr; }
+      .services-grid, .blog-grid, .gallery-grid { grid-template-columns:1fr; }
+      .gallery-item:first-child { grid-column:span 1; aspect-ratio:4/3; }
+      .form-grid { grid-template-columns:1fr; }
+      .form-group.full { grid-column:span 1; }
+      .org-row { flex-wrap:wrap; }
+      .footer-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════ NAVBAR ════════════════ -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="nav-logo">
+      <div class="nav-logo-icon"><i class="fas fa-balance-scale"></i></div>
+      <div class="nav-logo-text">
+        <strong>PN Kraksaan</strong>
+        <span>Pengadilan Negeri Kelas IB</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#home" class="active">Beranda</a>
+      <a href="#profile">Profil</a>
+      <a href="#services">Layanan</a>
+      <a href="#gallery">Galeri</a>
+      <a href="#activities">Kegiatan</a>
+      <a href="#blog">Berita</a>
+      <a href="#contact">Kontak</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-primary" style="padding:9px 20px;font-size:13px;">
+        <i class="fas fa-headset"></i> Hubungi Kami
+      </a>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMenu()">Beranda</a>
+  <a href="#profile" onclick="closeMenu()">Profil</a>
+  <a href="#services" onclick="closeMenu()">Layanan</a>
+  <a href="#gallery" onclick="closeMenu()">Galeri</a>
+  <a href="#activities" onclick="closeMenu()">Kegiatan</a>
+  <a href="#blog" onclick="closeMenu()">Berita</a>
+  <a href="#contact" onclick="closeMenu()">Kontak</a>
+</div>
+
+<!-- ════════════════ HERO ════════════════ -->
+<section id="home">
+  <div class="hero-bg-shape"></div>
+  <div class="hero-bg-shape2"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-badge">
+          <div class="hero-badge-dot"></div>
+          <span>Pengadilan Negeri Kelas IB · Kraksaan</span>
+        </div>
+        <h1 class="hero-title" id="heroTitle">
+          <em>Keadilan</em> yang<br>Profesional &<br>Berintegritas
+        </h1>
+        <p class="hero-desc">
+          Pengadilan Negeri Kraksaan adalah lembaga peradilan tingkat pertama di Kabupaten Probolinggo yang hadir untuk memberikan pelayanan hukum yang adil, transparan, dan terpercaya bagi seluruh masyarakat.
+        </p>
+        <div class="hero-actions">
+          <a href="#services" class="btn btn-primary">
+            <i class="fas fa-gavel"></i> Layanan Kami
+          </a>
+          <a href="#profile" class="btn btn-outline">
+            <i class="fas fa-info-circle"></i> Tentang Kami
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong id="stat1">0</strong>
+            <span>Perkara Diselesaikan</span>
+          </div>
+          <div class="stat-item">
+            <strong id="stat2">0</strong>
+            <span>Hakim Profesional</span>
+          </div>
+          <div class="stat-item">
+            <strong id="stat3">0+</strong>
+            <span>Tahun Berdiri</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-img-wrap" data-aos="fade-left" data-aos-delay="300">
+        <div class="hero-img-card">
+          <div class="hero-img-placeholder">
+            <i class="fas fa-landmark"></i>
+            <span>Gedung Pengadilan Negeri Kraksaan</span>
+          </div>
+        </div>
+        <div class="hero-float-card">
+          <div class="hero-float-icon"><i class="fas fa-shield-alt"></i></div>
+          <div class="hero-float-text">
+            <strong>Terakreditasi A</strong>
+            <span>Mahkamah Agung RI</span>
+          </div>
+        </div>
+        <div class="hero-float-card2">
+          <i class="fas fa-award"></i>
+          <span>Zona Integritas WBK</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ PROFILE ════════════════ -->
+<section id="profile" class="section section-alt">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="tag">Profil Instansi</span>
+      <h2 class="section-title" style="margin-top:12px;">Mengenal Pengadilan<br>Negeri Kraksaan</h2>
+    </div>
+
+    <!-- Sejarah -->
+    <div class="profile-grid" data-aos="fade-up">
+      <div class="profile-img-wrap">
+        <div class="profile-img-frame">
+          <div class="profile-img-placeholder">
+            <i class="fas fa-university"></i>
+            <span>Gedung PN Kraksaan</span>
+          </div>
+        </div>
+        <div class="profile-accent-box">
+          <strong>1945</strong>
+          <span>Tahun Berdiri</span>
+        </div>
+      </div>
+      <div>
+        <span class="tag">Sejarah Singkat</span>
+        <h3 class="section-title" style="font-size:28px;margin-top:12px;">Perjalanan Panjang Menuju Keadilan</h3>
+        <p class="section-subtitle" style="max-width:100%;">
+          Pengadilan Negeri Kraksaan merupakan pengadilan tingkat pertama yang berkedudukan di Kabupaten Probolinggo, Jawa Timur. Berdiri sejak era kemerdekaan, lembaga ini telah menjadi pilar penegakan hukum bagi masyarakat Kabupaten Probolinggo dan sekitarnya.
+        </p>
+        <div class="timeline" style="margin-top:28px;">
+          <div class="timeline-item">
+            <div class="tl-dot-wrap"><div class="tl-dot"></div><div class="tl-line"></div></div>
+            <div class="tl-content">
+              <div class="tl-year">1945</div>
+              <h4>Pendirian Pengadilan Negeri Kraksaan</h4>
+              <p>Dibentuk bersamaan dengan berdirinya Negara Kesatuan Republik Indonesia sebagai lembaga yudikatif di daerah.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-dot-wrap"><div class="tl-dot"></div><div class="tl-line"></div></div>
+            <div class="tl-content">
+              <div class="tl-year">2000-an</div>
+              <h4>Modernisasi Sistem Administrasi</h4>
+              <p>Penerapan Sistem Informasi Manajemen untuk meningkatkan transparansi dan akuntabilitas pelayanan publik.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <div class="tl-year">Kini</div>
+              <h4>Zona Integritas & WBK</h4>
+              <p>Berkomitmen meraih predikat Wilayah Bebas dari Korupsi demi pelayanan yang profesional dan berintegritas tinggi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visi Misi -->
+    <div style="margin-top:80px;" data-aos="fade-up">
+      <div class="section-header center">
+        <span class="tag">Nilai Utama</span>
+        <h2 class="section-title" style="margin-top:12px;">Visi & Misi</h2>
+      </div>
+      <div class="visi-misi-grid">
+        <div class="vm-card" data-aos="fade-right" data-aos-delay="100">
+          <h4><i class="fas fa-eye" style="color:var(--blue)"></i> Visi</h4>
+          <p>Terwujudnya Pengadilan Negeri Kraksaan yang Agung — menghadirkan peradilan yang bersih, modern, transparan, dan dapat dipercaya oleh seluruh masyarakat dalam menegakkan hukum dan keadilan.</p>
+        </div>
+        <div class="vm-card misi" data-aos="fade-left" data-aos-delay="100">
+          <h4><i class="fas fa-bullseye" style="color:var(--accent)"></i> Misi</h4>
+          <ul>
+            <li>Menjaga kemandirian lembaga peradilan yang bebas dan imparsial.</li>
+            <li>Memberikan pelayanan hukum yang berkeadilan kepada pencari keadilan.</li>
+            <li>Meningkatkan kualitas kepemimpinan dan profesionalisme sumber daya manusia.</li>
+            <li>Mewujudkan institusi peradilan yang efektif, efisien, bermartabat, dan dihormati.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Struktur Organisasi -->
+    <div style="margin-top:80px;" data-aos="fade-up">
+      <div class="section-header center">
+        <span class="tag">Kepemimpinan</span>
+        <h2 class="section-title" style="margin-top:12px;">Struktur Organisasi</h2>
+        <p class="section-subtitle" style="margin:10px auto 0;">Susunan pimpinan dan divisi Pengadilan Negeri Kraksaan</p>
+      </div>
+      <div class="org-chart">
+        <div class="org-row">
+          <div class="org-node ketua">
+            <div class="org-avatar"><i class="fas fa-user-tie"></i></div>
+            <div class="org-name">Ketua PN Kraksaan</div>
+            <div class="org-title">Pimpinan Utama</div>
+          </div>
+        </div>
+        <div class="org-connector"></div>
+        <div class="org-row">
+          <div class="org-node wakil" data-aos="fade-right" data-aos-delay="100">
+            <div class="org-avatar"><i class="fas fa-user"></i></div>
+            <div class="org-name">Wakil Ketua</div>
+            <div class="org-title">Wakil Pimpinan</div>
+          </div>
+        </div>
+        <div class="org-connector"></div>
+        <div class="org-row" style="gap:20px;flex-wrap:wrap;">
+          <div class="org-node" data-aos="fade-up" data-aos-delay="100">
+            <div class="org-avatar"><i class="fas fa-gavel"></i></div>
+            <div class="org-name">Hakim</div>
+            <div class="org-title">Majelis Hakim</div>
+          </div>
+          <div class="org-node" data-aos="fade-up" data-aos-delay="150">
+            <div class="org-avatar"><i class="fas fa-briefcase"></i></div>
+            <div class="org-name">Panitera</div>
+            <div class="org-title">Kepaniteraan</div>
+          </div>
+          <div class="org-node" data-aos="fade-up" data-aos-delay="200">
+            <div class="org-avatar"><i class="fas fa-cogs"></i></div>
+            <div class="org-name">Sekretaris</div>
+            <div class="org-title">Kesekretariatan</div>
+          </div>
+          <div class="org-node" data-aos="fade-up" data-aos-delay="250">
+            <div class="org-avatar"><i class="fas fa-laptop"></i></div>
+            <div class="org-name">IT / PTSP</div>
+            <div class="org-title">Teknologi & Pelayanan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ SERVICES ════════════════ -->
+<section id="services" class="section">
+  <div class="container">
+    <div class="section-header center" data-aos="fade-up">
+      <span class="tag">Pelayanan Publik</span>
+      <h2 class="section-title" style="margin-top:12px;">Layanan Kami</h2>
+      <p class="section-subtitle">Berbagai layanan hukum dan administrasi yang tersedia bagi masyarakat pencari keadilan di Pengadilan Negeri Kraksaan</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="service-icon"><i class="fas fa-gavel"></i></div>
+        <h3>Perkara Pidana</h3>
+        <p>Penanganan perkara pidana umum dan tindak pidana khusus melalui proses persidangan yang adil dan transparan sesuai KUHAP.</p>
+        <a href="#" class="service-link">Selengkapnya <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="service-icon"><i class="fas fa-handshake"></i></div>
+        <h3>Perkara Perdata</h3>
+        <p>Penyelesaian sengketa perdata antar pihak, termasuk gugatan, mediasi, dan eksekusi putusan secara profesional.</p>
+        <a href="#" class="service-link">Selengkapnya <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="service-icon"><i class="fas fa-file-alt"></i></div>
+        <h3>Permohonan & Penetapan</h3>
+        <p>Layanan permohonan seperti penetapan ahli waris, adopsi anak, pengesahan akta, dan berbagai penetapan hukum lainnya.</p>
+        <a href="#" class="service-link">Selengkapnya <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="service-icon"><i class="fas fa-desktop"></i></div>
+        <h3>e-Court & e-Litigasi</h3>
+        <p>Pendaftaran perkara secara online, sidang elektronik, dan pembayaran panjar biaya perkara melalui platform digital Mahkamah Agung.</p>
+        <a href="#" class="service-link">Selengkapnya <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="service-icon"><i class="fas fa-users"></i></div>
+        <h3>Layanan Pos Bantuan Hukum</h3>
+        <p>Pos Bantuan Hukum (Posbakum) memberikan konsultasi dan bantuan hukum gratis bagi masyarakat tidak mampu.</p>
+        <a href="#" class="service-link">Selengkapnya <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="service-icon"><i class="fas fa-search"></i></div>
+        <h3>Informasi Publik (SIPP)</h3>
+        <p>Sistem Informasi Penelusuran Perkara untuk memantau status perkara secara real-time, terbuka untuk umum.</p>
+        <a href="#" class="service-link">Selengkapnya <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ GALLERY ════════════════ -->
+<section id="gallery" class="section section-alt">
+  <div class="container">
+    <div class="section-header center" data-aos="fade-up">
+      <span class="tag">Dokumentasi</span>
+      <h2 class="section-title" style="margin-top:12px;">Galeri Foto</h2>
+      <p class="section-subtitle">Dokumentasi visual gedung, ruang kerja, dan fasilitas Pengadilan Negeri Kraksaan</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item" data-aos="zoom-in" data-aos-delay="0">
+        <div class="gallery-img-ph"><i class="fas fa-landmark"></i><span>Gedung Utama PN Kraksaan</span></div>
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" data-aos="zoom-in" data-aos-delay="80">
+        <div class="gallery-img-ph"><i class="fas fa-chair"></i><span>Ruang Sidang</span></div>
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" data-aos="zoom-in" data-aos-delay="160">
+        <div class="gallery-img-ph"><i class="fas fa-laptop"></i><span>Ruang IT & PTSP</span></div>
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" data-aos="zoom-in" data-aos-delay="80">
+        <div class="gallery-img-ph"><i class="fas fa-archive"></i><span>Ruang Arsip</span></div>
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" data-aos="zoom-in" data-aos-delay="160">
+        <div class="gallery-img-ph"><i class="fas fa-info-circle"></i><span>Loket PTSP</span></div>
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" data-aos="zoom-in" data-aos-delay="240">
+        <div class="gallery-img-ph"><i class="fas fa-tree"></i><span>Halaman & Lingkungan Kantor</span></div>
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ ACTIVITIES ════════════════ -->
+<section id="activities" class="section">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="tag">Dokumentasi Aktif</span>
+      <h2 class="section-title" style="margin-top:12px;">Kegiatan & Laporan</h2>
+      <p class="section-subtitle">Aktivitas rutin instansi dan dokumentasi kegiatan siswa PKL di Pengadilan Negeri Kraksaan</p>
+    </div>
+    <div class="activities-grid">
+      <div class="activity-list">
+        <div class="activity-card" data-aos="fade-right" data-aos-delay="0">
+          <div class="activity-date"><div class="day">15</div><div class="month">Jan</div></div>
+          <div class="activity-content">
+            <h4>Sidang Mediasi Perkara Perdata</h4>
+            <p>Pelaksanaan sidang mediasi untuk menyelesaikan sengketa wanprestasi antara kedua belah pihak secara damai di Ruang Sidang I.</p>
+            <span class="tag act-tag">Perdata</span>
+          </div>
+        </div>
+        <div class="activity-card" data-aos="fade-right" data-aos-delay="80">
+          <div class="activity-date"><div class="day">22</div><div class="month">Jan</div></div>
+          <div class="activity-content">
+            <h4>Sosialisasi e-Court kepada Masyarakat</h4>
+            <p>Kegiatan edukasi masyarakat tentang tata cara pendaftaran perkara secara online melalui platform e-Court Mahkamah Agung RI.</p>
+            <span class="tag act-tag">Sosialisasi</span>
+          </div>
+        </div>
+        <div class="activity-card" data-aos="fade-right" data-aos-delay="160">
+          <div class="activity-date"><div class="day">05</div><div class="month">Feb</div></div>
+          <div class="activity-content">
+            <h4>Rapat Evaluasi Kinerja Bulanan</h4>
+            <p>Rapat koordinasi seluruh pejabat dan pegawai untuk mengevaluasi capaian kinerja dan perencanaan program bulan berikutnya.</p>
+            <span class="tag act-tag">Internal</span>
+          </div>
+        </div>
+        <div class="activity-card" data-aos="fade-right" data-aos-delay="240">
+          <div class="activity-date"><div class="day">18</div><div class="month">Feb</div></div>
+          <div class="activity-content">
+            <h4>Pelayanan Posbakum Gratis</h4>
+            <p>Pelayanan konsultasi hukum gratis oleh advokat piket kepada masyarakat kurang mampu yang memerlukan bantuan hukum.</p>
+            <span class="tag act-tag">Bantuan Hukum</span>
+          </div>
+        </div>
+      </div>
+      <!-- PKL Section -->
+      <div class="pkl-section" data-aos="fade-left" data-aos-delay="100">
+        <h3><i class="fas fa-user-graduate" style="margin-right:10px;"></i>Kegiatan PKL Siswa</h3>
+        <p style="font-size:13px;opacity:.8;margin-bottom:20px;">Dokumentasi kegiatan praktik kerja lapangan di PN Kraksaan</p>
+        <div class="pkl-photos">
+          <div class="pkl-photo" data-aos="zoom-in" data-aos-delay="150">
+            <div class="pkl-photo-ph"><i class="fas fa-camera"></i><span>Foto PKL 1</span></div>
+          </div>
+          <div class="pkl-photo" data-aos="zoom-in" data-aos-delay="200">
+            <div class="pkl-photo-ph"><i class="fas fa-camera"></i><span>Foto PKL 2</span></div>
+          </div>
+          <div class="pkl-photo" data-aos="zoom-in" data-aos-delay="250">
+            <div class="pkl-photo-ph"><i class="fas fa-camera"></i><span>Foto PKL 3</span></div>
+          </div>
+          <div class="pkl-photo" data-aos="zoom-in" data-aos-delay="300">
+            <div class="pkl-photo-ph"><i class="fas fa-camera"></i><span>Foto PKL 4</span></div>
+          </div>
+        </div>
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2);">
+          <p style="font-size:12px;opacity:.7;">💡 Ganti placeholder foto dengan foto asli kegiatan PKL Anda</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ BLOG ════════════════ -->
+<section id="blog" class="section section-alt">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
+      <div>
+        <span class="tag">Artikel & Berita</span>
+        <h2 class="section-title" style="margin-top:12px;">Berita Terbaru</h2>
+        <p class="section-subtitle">Informasi terkini seputar kegiatan, putusan, dan kebijakan Pengadilan Negeri Kraksaan</p>
+      </div>
+      <a href="#" class="btn btn-outline">Semua Berita <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card" data-aos="fade-up" data-aos-delay="0" onclick="openModal('modal1')">
+        <div class="blog-thumb"><div class="blog-thumb-ph"><i class="fas fa-newspaper"></i></div></div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="tag">Pengumuman</span><span class="date">10 Februari 2025</span></div>
+          <h3>PN Kraksaan Raih Predikat Zona Integritas WBK 2024</h3>
+          <p>Pengadilan Negeri Kraksaan berhasil meraih penghargaan Wilayah Bebas dari Korupsi dari Kemenpan-RB atas komitmen reformasi birokrasi.</p>
+          <a class="read-more">Baca Selengkapnya <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="blog-card" data-aos="fade-up" data-aos-delay="100" onclick="openModal('modal2')">
+        <div class="blog-thumb"><div class="blog-thumb-ph"><i class="fas fa-laptop-code"></i></div></div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="tag">Teknologi</span><span class="date">25 Januari 2025</span></div>
+          <h3>Implementasi Sidang Online: Akses Keadilan Tanpa Batas Jarak</h3>
+          <p>Sistem e-Litigasi kini telah diterapkan penuh, memungkinkan para pihak mengikuti persidangan dari mana saja secara efisien.</p>
+          <a class="read-more">Baca Selengkapnya <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="blog-card" data-aos="fade-up" data-aos-delay="200" onclick="openModal('modal3')">
+        <div class="blog-thumb"><div class="blog-thumb-ph"><i class="fas fa-balance-scale-right"></i></div></div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="tag">Layanan</span><span class="date">12 Januari 2025</span></div>
+          <h3>Posbakum PN Kraksaan Layani Ratusan Masyarakat Tidak Mampu</h3>
+          <p>Sepanjang tahun 2024, Pos Bantuan Hukum PN Kraksaan berhasil memberikan konsultasi kepada lebih dari 300 orang masyarakat kurang mampu.</p>
+          <a class="read-more">Baca Selengkapnya <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG MODALS -->
+<div class="blog-modal" id="modal1">
+  <div class="modal-content" data-aos="zoom-in">
+    <button class="modal-close" onclick="closeModal('modal1')"><i class="fas fa-times"></i></button>
+    <span class="tag">Pengumuman</span>
+    <h2 class="modal-title" style="margin-top:12px;">PN Kraksaan Raih Predikat Zona Integritas WBK 2024</h2>
+    <div class="modal-meta">
+      <span style="font-size:13px;color:var(--gray);"><i class="fas fa-calendar" style="margin-right:6px;"></i>10 Februari 2025</span>
+      <span style="font-size:13px;color:var(--gray);"><i class="fas fa-user" style="margin-right:6px;"></i>Humas PN Kraksaan</span>
+    </div>
+    <div class="modal-body">
+      <p>Pengadilan Negeri Kraksaan berhasil meraih penghargaan bergengsi Wilayah Bebas dari Korupsi (WBK) dari Kementerian Pendayagunaan Aparatur Negara dan Reformasi Birokrasi (Kemenpan-RB) pada tahun 2024. Prestasi ini merupakan buah dari kerja keras seluruh jajaran pegawai dalam mewujudkan tata kelola pemerintahan yang bersih dan profesional.</p>
+      <p>Penilaian WBK mencakup berbagai aspek, mulai dari sistem manajemen SDM, tata laksana, akuntabilitas kinerja, pengawasan, hingga kualitas pelayanan publik. PN Kraksaan berhasil memenuhi seluruh kriteria dengan nilai yang memuaskan, mencerminkan komitmen nyata dalam pemberantasan korupsi.</p>
+      <p>Ketua PN Kraksaan menyampaikan bahwa penghargaan ini akan menjadi motivasi untuk terus meningkatkan kualitas layanan kepada masyarakat. "Kami berkomitmen untuk mempertahankan dan meningkatkan standar pelayanan demi kepercayaan masyarakat," ujarnya dalam acara penyerahan penghargaan.</p>
+    </div>
+  </div>
+</div>
+<div class="blog-modal" id="modal2">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('modal2')"><i class="fas fa-times"></i></button>
+    <span class="tag">Teknologi</span>
+    <h2 class="modal-title" style="margin-top:12px;">Implementasi Sidang Online: Akses Keadilan Tanpa Batas Jarak</h2>
+    <div class="modal-meta">
+      <span style="font-size:13px;color:var(--gray);"><i class="fas fa-calendar" style="margin-right:6px;"></i>25 Januari 2025</span>
+      <span style="font-size:13px;color:var(--gray);"><i class="fas fa-user" style="margin-right:6px;"></i>Humas PN Kraksaan</span>
+    </div>
+    <div class="modal-body">
+      <p>Dalam rangka memperluas akses keadilan bagi seluruh lapisan masyarakat, Pengadilan Negeri Kraksaan telah mengimplementasikan sistem e-Litigasi secara penuh. Inovasi digital ini memungkinkan para pihak yang berperkara, advokat, maupun jaksa untuk mengikuti proses persidangan secara online tanpa harus hadir secara fisik di ruang sidang.</p>
+      <p>Sistem e-Litigasi memanfaatkan platform video conference yang aman dan terenkripsi, memastikan kerahasiaan dan integritas jalannya persidangan. Dengan teknologi ini, hambatan geografis yang selama ini menjadi kendala bagi masyarakat di daerah terpencil dapat diminimalkan secara signifikan.</p>
+      <p>Sejak diluncurkan, sudah ratusan sidang dilaksanakan secara daring, membuktikan bahwa teknologi mampu menjadi jembatan antara masyarakat dan keadilan yang selama ini dirasa jauh.</p>
+    </div>
+  </div>
+</div>
+<div class="blog-modal" id="modal3">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('modal3')"><i class="fas fa-times"></i></button>
+    <span class="tag">Layanan</span>
+    <h2 class="modal-title" style="margin-top:12px;">Posbakum PN Kraksaan Layani Ratusan Masyarakat Tidak Mampu</h2>
+    <div class="modal-meta">
+      <span style="font-size:13px;color:var(--gray);"><i class="fas fa-calendar" style="margin-right:6px;"></i>12 Januari 2025</span>
+      <span style="font-size:13px;color:var(--gray);"><i class="fas fa-user" style="margin-right:6px;"></i>Humas PN Kraksaan</span>
+    </div>
+    <div class="modal-body">
+      <p>Pos Bantuan Hukum (Posbakum) Pengadilan Negeri Kraksaan mencatatkan pencapaian yang membanggakan sepanjang tahun 2024. Lebih dari 300 orang masyarakat kurang mampu telah menerima layanan konsultasi hukum gratis yang diberikan oleh advokat piket yang bertugas secara bergiliran.</p>
+      <p>Posbakum hadir sebagai wujud nyata komitmen PN Kraksaan dalam memastikan bahwa setiap warga negara, tanpa memandang latar belakang ekonomi, berhak mendapatkan akses terhadap sistem hukum yang adil. Layanan ini mencakup konsultasi mengenai perkara perdata, pidana, permohonan hukum, dan berbagai permasalahan hukum lainnya.</p>
+      <p>Ke depan, PN Kraksaan berencana untuk memperluas jam layanan Posbakum dan meningkatkan jumlah advokat piket demi menjangkau lebih banyak masyarakat yang membutuhkan bantuan hukum.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ CONTACT ════════════════ -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="section-header center" data-aos="fade-up">
+      <span class="tag">Hubungi Kami</span>
+      <h2 class="section-title" style="margin-top:12px;">Kontak & Lokasi</h2>
+      <p class="section-subtitle">Kami siap membantu Anda. Hubungi kami melalui berbagai saluran yang tersedia.</p>
+    </div>
+    <div class="contact-grid">
+      <div data-aos="fade-right">
+        <div class="contact-info">
+          <div class="contact-info-item">
+            <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="ci-text">
+              <strong>Alamat</strong>
+              <span>Jl. Imam Bonjol No.1, Sidomukti, Kraksaan Wetan, Kec. Kraksaan, Kabupaten Probolinggo, Jawa Timur 67282</span>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon"><i class="fas fa-phone-alt"></i></div>
+            <div class="ci-text">
+              <strong>Telepon</strong>
+              <a href="tel:+62335841234">(0335) 841234</a>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon"><i class="fas fa-envelope"></i></div>
+            <div class="ci-text">
+              <strong>Email Resmi</strong>
+              <a href="mailto:pn.kraksaan@gmail.com">pn.kraksaan@gmail.com</a>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon"><i class="fas fa-clock"></i></div>
+            <div class="ci-text">
+              <strong>Jam Pelayanan</strong>
+              <span>Senin – Kamis: 08.00 – 16.00 WIB<br>Jumat: 08.00 – 15.00 WIB</span>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon"><i class="fas fa-share-alt"></i></div>
+            <div class="ci-text">
+              <strong>Media Sosial</strong>
+              <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="map-container">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3949.5!2d113.4107!3d-7.7539!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7e0f0f0f0f0f1%3A0x123456!2sPengadilan%20Negeri%20Kraksaan!5e0!3m2!1sid!2sid!4v1700000000000"
+            allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+      <div data-aos="fade-left" data-aos-delay="100">
+        <div class="contact-form">
+          <h3><i class="fas fa-paper-plane" style="color:var(--blue);margin-right:10px;"></i>Kirim Pesan</h3>
+          <div id="contactFormWrap">
+            <div class="form-grid">
+              <div class="form-group"><label>Nama Lengkap</label><input type="text" placeholder="Masukkan nama Anda"/></div>
+              <div class="form-group"><label>Email</label><input type="email" placeholder="email@contoh.com"/></div>
+              <div class="form-group"><label>No. Telepon</label><input type="tel" placeholder="08xx-xxxx-xxxx"/></div>
+              <div class="form-group"><label>Keperluan</label>
+                <select>
+                  <option>Pilih keperluan...</option>
+                  <option>Konsultasi Perkara</option>
+                  <option>Informasi Layanan</option>
+                  <option>Pengaduan</option>
+                  <option>Lainnya</option>
+                </select>
+              </div>
+              <div class="form-group full"><label>Pesan</label><textarea placeholder="Tuliskan pesan atau pertanyaan Anda di sini..."></textarea></div>
+            </div>
+            <button class="form-submit" onclick="submitForm()">
+              <i class="fas fa-paper-plane" style="margin-right:8px;"></i>Kirim Pesan
+            </button>
+          </div>
+          <div class="form-success" id="formSuccess">
+            <i class="fas fa-check-circle"></i>
+            <h4>Pesan Terkirim!</h4>
+            <p>Terima kasih atas pesan Anda. Tim kami akan segera menghubungi Anda.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ FOOTER ════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:44px;height:44px;border-radius:10px;background:var(--blue);display:grid;place-items:center;">
+            <i class="fas fa-balance-scale" style="color:#fff;font-size:20px;"></i>
+          </div>
+          <div>
+            <strong style="display:block;font-family:'Playfair Display',serif;font-size:15px;color:#fff;">PN Kraksaan</strong>
+            <span style="font-size:11px;color:rgba(255,255,255,.5);">Pengadilan Negeri Kelas IB</span>
+          </div>
+        </div>
+        <p>Lembaga peradilan tingkat pertama di Kabupaten Probolinggo yang menghadirkan keadilan secara profesional, transparan, dan berintegritas.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="#home">Beranda</a></li>
+          <li><a href="#profile">Profil</a></li>
+          <li><a href="#services">Layanan</a></li>
+          <li><a href="#gallery">Galeri</a></li>
+          <li><a href="#activities">Kegiatan</a></li>
+          <li><a href="#contact">Kontak</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Layanan</h4>
+        <ul>
+          <li><a href="#">Perkara Pidana</a></li>
+          <li><a href="#">Perkara Perdata</a></li>
+          <li><a href="#">e-Court</a></li>
+          <li><a href="#">Posbakum</a></li>
+          <li><a href="#">SIPP</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Tautan Penting</h4>
+        <ul>
+          <li><a href="https://mahkamahagung.go.id" target="_blank">Mahkamah Agung RI</a></li>
+          <li><a href="https://pt-surabaya.go.id" target="_blank">PT Surabaya</a></li>
+          <li><a href="https://sipp.pn-kraksaan.go.id" target="_blank">SIPP Online</a></li>
+          <li><a href="https://ecourt.mahkamahagung.go.id" target="_blank">e-Court MA</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Pengadilan Negeri Kraksaan Kelas IB. Hak cipta dilindungi.</p>
+      <p style="color:rgba(255,255,255,.35);font-size:12px;">Dibuat untuk keperluan PKL 🎓</p>
+    </div>
+  </div>
+</footer>
+
+<!-- SCROLL TOP -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- ════════════════ SCRIPTS ════════════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script>
+// ── AOS Init
+AOS.init({ duration: 700, once: true, offset: 60, easing: 'ease-out-cubic' });
+
+// ── GSAP Hero Animation
+gsap.registerPlugin(ScrollTrigger);
+
+const heroTl = gsap.timeline({ delay: 0.2 });
+heroTl
+  .from('.hero-badge', { opacity:0, y:20, duration:.5 })
+  .from('#heroTitle', { opacity:0, y:40, duration:.7 }, '-=.2')
+  .from('.hero-desc', { opacity:0, y:20, duration:.5 }, '-=.3')
+  .from('.hero-actions', { opacity:0, y:20, duration:.4 }, '-=.3')
+  .from('.hero-stats .stat-item', { opacity:0, y:20, stagger:.1, duration:.4 }, '-=.2');
+
+// ── Animated counters
+function animateCounter(el, target, suffix='') {
+  const obj = { val: 0 };
+  gsap.to(obj, {
+    val: target, duration: 2.2, ease:'power2.out',
+    delay: 0.8,
+    onUpdate: () => { el.textContent = Math.floor(obj.val).toLocaleString('id-ID') + suffix; }
+  });
+}
+animateCounter(document.getElementById('stat1'), 1250, '+');
+animateCounter(document.getElementById('stat2'), 12, '');
+animateCounter(document.getElementById('stat3'), 79, '');
+
+// ── Navbar scroll behavior
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if(window.scrollY > 40) navbar.classList.add('scrolled');
+  else navbar.classList.remove('scrolled');
+  const btn = document.getElementById('scrollTop');
+  if(window.scrollY > 400) btn.classList.add('show');
+  else btn.classList.remove('show');
+  // Active nav link
+  const sections = ['home','profile','services','gallery','activities','blog','contact'];
+  let current = 'home';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if(el && window.scrollY >= el.offsetTop - 100) current = id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#'+current);
+  });
+});
+
+// ── GSAP ScrollTrigger — section titles fade-scale
+gsap.utils.toArray('.section-title').forEach(el => {
+  gsap.from(el, {
+    scrollTrigger: { trigger: el, start:'top 85%', once:true },
+    opacity:0, y:30, duration:.7, ease:'power3.out'
+  });
+});
+
+// ── Service cards stagger
+gsap.from('.service-card', {
+  scrollTrigger: { trigger:'#services', start:'top 75%', once:true },
+  opacity:0, y:40, stagger:.1, duration:.6, ease:'power2.out'
+});
+
+// ── Mobile menu
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// ── Blog modals
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.blog-modal').forEach(m => {
+  m.addEventListener('click', e => { if(e.target === m) closeModal(m.id); });
+});
+
+// ── Contact form
+function submitForm() {
+  const wrap = document.getElementById('contactFormWrap');
+  const success = document.getElementById('formSuccess');
+  gsap.to(wrap, { opacity:0, y:-20, duration:.4, onComplete:() => {
+    wrap.style.display='none';
+    success.style.display='block';
+    gsap.from(success, { opacity:0, scale:.9, duration:.5, ease:'back.out(1.5)' });
+  }});
+}
+
+// ── Gallery hover GSAP
+document.querySelectorAll('.gallery-item').forEach(item => {
+  item.addEventListener('mouseenter', () => {
+    gsap.to(item.querySelector('.gallery-img-ph'), { scale:1.06, duration:.4, ease:'power2.out' });
+  });
+  item.addEventListener('mouseleave', () => {
+    gsap.to(item.querySelector('.gallery-img-ph'), { scale:1, duration:.4, ease:'power2.out' });
+  });
+});
+
+// ── Smooth parallax on hero shapes
+gsap.to('.hero-bg-shape', {
+  scrollTrigger: { trigger:'#home', scrub:1 },
+  y: -100, x: 50
+});
+gsap.to('.hero-bg-shape2', {
+  scrollTrigger: { trigger:'#home', scrub:1 },
+  y: -60
+});
+</script>
+</body>
+</html>

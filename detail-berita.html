@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Berita | PN Kraksaan</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { 
+                        primary: '#2D68C4', 
+                        secondary: '#f8fafc', 
+                        dark: '#0f172a',
+                        softBlue: '#f0f4f8'
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* Custom scrollbar to match clean UI */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="font-sans text-gray-700 bg-softBlue/30 relative pb-24">
+
+    <main class="max-w-3xl mx-auto bg-white min-h-screen shadow-sm relative pb-10">
+        
+        <header class="flex justify-between items-center px-6 py-6 sticky top-0 bg-white/90 backdrop-blur-md z-40">
+            <a href="index.html" class="w-12 h-12 rounded-full bg-white border border-gray-100 shadow-sm flex items-center justify-center text-gray-600 hover:text-primary hover:shadow-md transition-all">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <button class="w-12 h-12 rounded-full bg-white border border-gray-100 shadow-sm flex items-center justify-center text-gray-600 hover:text-primary hover:shadow-md transition-all">
+                <i class="fas fa-share-nodes"></i>
+            </button>
+        </header>
+
+        <article class="px-6 pt-2 pb-12">
+            
+            <div class="mb-8 overflow-hidden rounded-[2rem] shadow-md gs-reveal" style="height: 300px;">
+                <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                     alt="Ilustrasi Berita" 
+                     class="w-full h-full object-cover">
+            </div>
+
+            <h1 class="text-3xl md:text-4xl font-extrabold text-dark leading-snug mb-6 gs-reveal">
+                Peluncuran Aplikasi Inovasi Internal PN Kraksaan Berbasis Web
+            </h1>
+
+            <div class="flex items-center justify-between mb-8 gs-reveal border-b border-gray-100 pb-6">
+                <div class="flex items-center gap-3">
+                    <img src="https://ui-avatars.com/api/?name=Humas+PN&background=2D68C4&color=fff" alt="Author" class="w-10 h-10 rounded-full shadow-sm">
+                    <div>
+                        <p class="font-semibold text-dark text-sm">Humas PN Kraksaan</p>
+                        <p class="text-xs text-gray-500">Penulis Redaksi</p>
+                    </div>
+                </div>
+                <div class="text-sm text-gray-400 font-medium">
+                    12 Okt 2023
+                </div>
+            </div>
+
+            <div class="space-y-6 text-gray-600 leading-relaxed text-[15px] md:text-base">
+                <p data-aos="fade-up">
+                    Dalam rangka meningkatkan kinerja aparatur dan mempercepat birokrasi, Pengadilan Negeri Kraksaan secara resmi meluncurkan aplikasi pencatatan disposisi berbasis web. Peluncuran ini dihadiri oleh Ketua PN, para hakim, panitera, dan seluruh staf jajaran di ruang sidang utama pada hari Kamis pagi.
+                </p>
+                
+                <p data-aos="fade-up">
+                    Aplikasi ini dirancang secara khusus oleh tim IT internal berkolaborasi dengan siswa magang, guna mengatasi masalah pencatatan dokumen fisik yang seringkali memakan waktu. Dengan adanya sistem baru ini, diharapkan alur persuratan dan instruksi pimpinan dapat dilacak secara <i>real-time</i>.
+                </p>
+
+                <h3 class="text-xl font-bold text-dark mt-8 mb-4" data-aos="fade-up">Mewujudkan Peradilan Berbasis Teknologi</h3>
+                
+                <p data-aos="fade-up">
+                    "Transformasi digital bukan lagi sekadar pilihan, melainkan sebuah keharusan bagi lembaga peradilan modern," ujar Ketua PN Kraksaan dalam sambutannya. Beliau menekankan bahwa inovasi ini sejalan dengan visi Mahkamah Agung untuk mewujudkan badan peradilan yang agung dan transparan.
+                </p>
+
+                <div class="bg-softBlue p-6 rounded-2xl border-l-4 border-primary my-8" data-aos="fade-up">
+                    <p class="italic text-gray-700 font-medium">
+                        "Kami sangat mengapresiasi kerja keras tim IT dan adik-adik siswa PKL yang telah membantu merancang arsitektur *database* hingga front-end aplikasi ini hingga siap digunakan."
+                    </p>
+                </div>
+
+                <p data-aos="fade-up">
+                    Ke depannya, aplikasi ini akan terus dikembangkan dengan fitur notifikasi otomatis melalui WhatsApp dan integrasi dengan Sistem Informasi Penelusuran Perkara (SIPP) agar data menjadi lebih tersentralisasi.
+                </p>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- <div class="fixed bottom-6 left-1/2 transform -translate-x-1/2 w-[90%] max-w-[700px] z-50 gs-comment">
+        <div class="bg-white rounded-full shadow-[0_10px_40px_rgba(0,0,0,0.1)] p-2 flex items-center border border-gray-100">
+            <input type="text" placeholder="Tulis komentar..." class="flex-1 bg-transparent border-none focus:ring-0 px-4 text-sm text-gray-700 outline-none placeholder-gray-400">
+            <button class="w-10 h-10 rounded-full bg-softBlue text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors flex-shrink-0">
+                <i class="fas fa-paper-plane text-sm transform -translate-x-[2px] translate-y-[1px]"></i>
+            </button>
+        </div>
+    </div> -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Inisialisasi AOS untuk paragraf saat di-scroll
+        AOS.init({
+            duration: 800,
+            offset: 50,
+            once: true,
+        });
+
+        // GSAP Animasi untuk Elemen Atas (Gambar, Judul, Meta) saat halaman dimuat
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.from(".gs-reveal", {
+                y: 30,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.2,
+                ease: "power3.out"
+            });
+
+            // Animasi Floating Comment Box muncul dari bawah
+            gsap.from(".gs-comment", {
+                y: 100,
+                opacity: 0,
+                duration: 1,
+                delay: 0.8,
+                ease: "back.out(1.5)"
+            });
+        });
+    </script>
+</body>
+</html>
